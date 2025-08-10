@@ -1,0 +1,19 @@
+//@version=5
+strategy("Billionaire Hustla - Simple Alert Strategy", overlay=true, default_qty_type=strategy.percent_of_equity, default_qty_value=2)
+
+fast = ta.ema(close, 9)
+slow = ta.ema(close, 21)
+longCondition = ta.crossover(fast, slow)
+shortCondition = ta.crossunder(fast, slow)
+
+if (longCondition)
+    strategy.entry("Long", strategy.long)
+    alert("BHSIGNAL|ENTRY|LONG", alert.freq_once_per_bar_close)
+
+if (shortCondition)
+    strategy.entry("Short", strategy.short)
+    alert("BHSIGNAL|ENTRY|SHORT", alert.freq_once_per_bar_close)
+
+// Example auto take profit + stoploss
+strategy.exit("TP/SL", from_entry="Long", limit=close * 1.01, stop=close * 0.99)
+strategy.exit("TP/SL", from_entry="Short", limit=close * 0.99, stop=close * 1.01)
